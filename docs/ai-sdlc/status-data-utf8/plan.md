@@ -5,7 +5,7 @@
 Every deploy since 2026-11-23 fails at Build with Jekyll, so /status/ is stale.
 `json.dump` escapes non-ASCII by default, and the 🪞 in a suite repo's
 `board-mirror.yml` job name lands in `_data/ci_determinism.json` as the surrogate
-pair `🪞`. Jekyll reads `_data/*.json` with Psych, which rejects it.
+pair `\ud83e\ude9e`. Jekyll reads `_data/*.json` with Psych, which rejects it.
 
 | Step | What                                                                                                  |
 | ---- | ----------------------------------------------------------------------------------------------------- |
