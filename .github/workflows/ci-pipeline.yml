@@ -20,7 +20,7 @@ jobs:
   # ─── Stage 0: Pre-flight ──────────────────────────────────────────────────
   preflight:
     name: Pre-flight
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-preflight.yml@93650e69ae0fa22d9e1aaff0d4b98236ab52ab14 # v1.16.0-beta.1
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-preflight.yml@82f71c11a71824aa39304ccdb5ef022815449649 # v3.1.0
     with:
       # CI's hook stages run in the suite's CI image (ci-pipeline spec R4).
       ci-image: ghcr.io/paruff/ufawkes-ci@sha256:575c812d55ca8f9c4faa5afb77dbb721969f8e866448fe7641e835be79057ee0
@@ -29,7 +29,7 @@ jobs:
   lint:
     name: Lint
     needs: [preflight]
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-lint.yml@93650e69ae0fa22d9e1aaff0d4b98236ab52ab14 # v1.16.0-beta.1
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-lint.yml@82f71c11a71824aa39304ccdb5ef022815449649 # v3.1.0
 
   # ─── Stage 2: Build & Validate ───────────────────────────────────────────
   build:
@@ -98,7 +98,7 @@ jobs:
   security:
     name: Security Scanning
     needs: [build]
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@93650e69ae0fa22d9e1aaff0d4b98236ab52ab14 # v1.16.0-beta.1
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@82f71c11a71824aa39304ccdb5ef022815449649 # v3.1.0
     with:
       scan-type: all
       severity-threshold: MEDIUM
@@ -110,7 +110,7 @@ jobs:
     name: Dependency Review
     needs: [build]
     if: github.event_name == 'pull_request'
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-dependency-review.yml@271154e53badbd96f3ef173f92ecb06545fc1cfb # v1.16.0-beta.1
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-dependency-review.yml@82f71c11a71824aa39304ccdb5ef022815449649 # v3.1.0
     with:
       fail-on-severity: high
 
