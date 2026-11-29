@@ -394,7 +394,7 @@ repos:
   # scripts/shift-left.sh from the same pinned clone.
   # ============================================================================
   - repo: https://github.com/paruff/uFawkesPipe
-    rev: v1.16.0-beta.1
+    rev: v3.1.0
     hooks:
       - id: shift-left-parity
       - id: semgrep
