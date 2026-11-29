@@ -1,5 +1,9 @@
 extends: default
 
+# .serena/project.yml is generated and rewritten by Serena (unindented lists).
+ignore: |
+  .serena/
+
 rules:
   line-length: disable
   document-start: disable
