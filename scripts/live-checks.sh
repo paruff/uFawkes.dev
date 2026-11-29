@@ -186,8 +186,8 @@ if json_out:
             "failed_steps": f["failed_steps"],
             "stale_after_hours": f["stale_after_hours"],
         })
-    with open(json_out, "w") as fh:
-        json.dump(data, fh, indent=2)
+    with open(json_out, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2, ensure_ascii=False)  # Jekyll's YAML parser rejects \uXXXX surrogate pairs (emoji)
         fh.write("\n")
 PY
 
