@@ -292,8 +292,8 @@ if json_out:
                    "devcontainer_release": results[r]["devcontainer_release"], "image_release": results[r]["image_release"],
                    "findings": {k: results[r][k] for k in ("pipe_refs", "local_copies", "unpinned", "silent", "stamps")}} for r in repos],
     }
-    with open(json_out, "w") as f:
-        json.dump(data, f, indent=2)
+    with open(json_out, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)  # Jekyll's YAML parser rejects \uXXXX surrogate pairs (emoji)
         f.write("\n")
 PY
 cat "$WORK/report.txt"
