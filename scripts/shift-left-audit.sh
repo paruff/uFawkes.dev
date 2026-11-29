@@ -213,8 +213,8 @@ if json_out:
             "system": row[-1],
             "note": notes_by_repo.get(r, ""),
         })
-    with open(json_out, "w") as f:
-        json.dump(data, f, indent=2)
+    with open(json_out, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)  # Jekyll's YAML parser rejects \uXXXX surrogate pairs (emoji)
         f.write("\n")
 PY
 cat "$WORK/report.txt"
