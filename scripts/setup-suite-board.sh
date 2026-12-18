@@ -38,8 +38,10 @@ comment_once() {                            # <repo> <number> <marker> <body>
   fi
 }
 blocked() { # <repo> <number> <what it waits on>
-  move "$1" "$2" Blocked
-  comment_once "$1" "$2" "Blocked on the board" "Blocked on the board (Project #7): waits on $3. Move it on when that lands."
+  # No Blocked status (removed 2026-12-18): the item stays in Backlog; link its blocker
+  # natively (issue sidebar, Relationships) so is:blocked finds it.
+  move "$1" "$2" Backlog
+  comment_once "$1" "$2" "Blocked on the board" "Blocked on the board (Project #7): waits on $3. Link it as a native blocker; the item stays in Backlog."
 }
 new_issue() { # <repo> <title> <labels> <body>  -> sets Status "Ready for agent"
   local found
@@ -57,7 +59,7 @@ new_issue() { # <repo> <title> <labels> <body>  -> sets Status "Ready for agent"
   move "$1" "$found" "Ready for agent"
 }
 
-# --- 1. Status options: rename Todo to Backlog, add three, keep every existing ID --------
+# --- 1. Status options: rename Todo to Backlog, add two, keep every existing ID --------
 log "Status options"
 STATUS=$(gh project field-list "$P" --owner "$OWNER" --format json --jq '.fields[] | select(.name=="Status")')
 FIELD=$(jq -r .id <<< "$STATUS")
@@ -76,14 +78,13 @@ else
   run gh api graphql -f query="mutation {
   updateProjectV2Field(input: {fieldId: \"$FIELD\", singleSelectOptions: [
     {id: \"$TODO\",   name: \"Backlog\",         color: GRAY,   description: \"Not ready, or its release is gated\"},
-    {                 name: \"Ready for agent\", color: BLUE,   description: \"Routing label, plan link and exit criterion; release not Blocked\"},
+    {                 name: \"Ready for agent\", color: BLUE,   description: \"Routing label, plan link and exit criterion; no open blocker\"},
     {id: \"$INPROG\", name: \"In Progress\",     color: YELLOW, description: \"Claimed: move here before starting\"},
-    {                 name: \"Needs human\",     color: PURPLE, description: \"Waits on the owner: a decision, a PR to review or merge, or human-only work\"},
-    {                 name: \"Blocked\",         color: RED,    description: \"Waits on something named in the issue\"},
+    {                 name: \"Needs human\",     color: PURPLE, description: \"Waits on the assignee: a decision, a PR to review or merge, or human-only work\"},
     {id: \"$DONE\",   name: \"Done\",            color: GREEN,  description: \"Closed or merged\"}
   ]}) { projectV2Field { ... on ProjectV2SingleSelectField { options { name } } } }
 }" > /dev/null
-  log "  Todo -> Backlog (same ID), added Ready for agent, Needs human, Blocked"
+  log "  Todo -> Backlog (same ID), added Ready for agent, Needs human"
 fi
 
 # --- 2. Gate field ------------------------------------------------------------------------

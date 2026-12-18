@@ -142,10 +142,10 @@ owner's call.
      uFawkesDevX's (`make up` on a fresh Linux runner on every release); its
      run link is then the Linux half.
    - AC-OBS-04 needs the Dojo 0.3 lab: Brown Belt Modules 13–16,
-     paruff/uFawkesDojo#42, paruff/uFawkesDojo#43, paruff/uFawkesDojo#44 and paruff/uFawkesDojo#45 (OpenCode). Add a `Blocked by` line naming them to
-     paruff/uFawkesObs#600's body. If they aren't merged when everything else
+     paruff/uFawkesDojo#42, paruff/uFawkesDojo#43, paruff/uFawkesDojo#44 and paruff/uFawkesDojo#45 (OpenCode). Link them as native blockers of
+     paruff/uFawkesObs#600. If they aren't merged when everything else
      passes, file `Decision: announce Obs 1.0 before its Dojo lab?` and wait.
-   - paruff/uFawkesObs#502 (SLO burn-rate rework) stays _Blocked_ until paruff/uFawkesObs#600
+   - paruff/uFawkesObs#502 (SLO burn-rate rework) stays blocked (a native link) until paruff/uFawkesObs#600
      closes, because it edits the same rules.
    - paruff/uFawkesObs#182 (rollback drill) is on `Obs 1.0` but not a
      `release-blocker`: it doesn't gate the release.
@@ -210,14 +210,18 @@ Every suite repo's `AGENTS.md` links here and holds the two board commands:
 command 1 lists the next _Ready for agent_ item for a routing label, command
 2 lists _Needs human_ items with their Gate.
 
-| Status          | Means                                                                                  | Moved here by                           |
-| --------------- | -------------------------------------------------------------------------------------- | --------------------------------------- |
-| Backlog         | Not ready, or its release is gated                                                     | "Item added" workflow; anyone           |
-| Ready for agent | Has a routing label, a plan link and an exit criterion, and its release is not Blocked | Owner, or Claude Code on a `goal`       |
-| In Progress     | Claimed. Move it here **before** starting, so no one else picks it                     | Whoever starts it                       |
-| Needs human     | Waits on the owner: a decision, a PR to review and merge, or work only a human can do  | The agent, when it asks or opens the PR |
-| Blocked         | Can't move until something named in the issue happens                                  | Anyone, with a `Blocked by` line        |
-| Done            | Closed or merged                                                                       | Built-in workflows                      |
+| Status          | Means                                                                                    | Moved here by                           |
+| --------------- | ---------------------------------------------------------------------------------------- | --------------------------------------- |
+| Backlog         | Not ready, or its release is gated                                                       | "Item added" workflow; anyone           |
+| Ready for agent | Has a routing label, a plan link and an exit criterion; no open blocker, release ungated | Owner, or Claude Code on a `goal`       |
+| In Progress     | Claimed. Move it here **before** starting, so no one else picks it                       | Whoever starts it                       |
+| Needs human     | Waits on the person assigned: a decision, a PR to review and merge, or human-only work   | The agent, when it asks or opens the PR |
+| Done            | Closed or merged                                                                         | Built-in workflows                      |
+
+**Blocked work has no status.** Link the blocker natively (the issue's
+Relationships section, or fawkes' `scripts/board-sync.sh blocked <issue> <blocker>`).
+The item stays in _Backlog_ and `is:blocked` finds it. The link clears itself
+when the blocker closes; a Blocked status had to be moved by hand and went stale.
 
 `In Progress` and `Done` keep these exact names: `scripts/suite-status.sh`
 matches them. `scripts/setup-suite-board.sh` created these fields;
@@ -242,8 +246,8 @@ that status. No Gate means work only a human can do (real secrets, a live host).
 Move it to _In Progress_, then branch. The PR body says `Closes
 owner/repo#N` and pastes the checks named in the repo's `REVIEW.md`; then move
 the issue to _Needs human_ with Gate _PR review_. Changes requested: back to
-_In Progress_. Stuck: _Blocked_, with a line `Blocked by owner/repo#N` in the
-issue body. The owner merges; the issue closes and the board sets _Done_. An
+_In Progress_. Stuck: link the blocker natively and move the issue back to
+_Backlog_. The owner merges; the issue closes and the board sets _Done_. An
 _In Progress_ item with no commit or comment for 7 days goes back to _Ready
 for agent_.
 
