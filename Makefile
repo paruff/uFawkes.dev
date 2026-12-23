@@ -1,12 +1,22 @@
-RUBY = /usr/local/opt/ruby/bin/ruby
-GEM  = /usr/local/opt/ruby/bin/gem
-PATH := /usr/local/opt/ruby/bin:$(PATH)
+# Site commands use Homebrew's Ruby if it is installed (Apple silicon, then
+# Intel), or else the bundler on PATH. If neither can run the bundler version
+# pinned in Gemfile.lock, they use the ruby:3.3 image, the Ruby version CI uses.
+BREW_RUBY := $(firstword $(wildcard /opt/homebrew/opt/ruby/bin /usr/local/opt/ruby/bin))
+RUBY_PATH := $(if $(BREW_RUBY),$(BREW_RUBY):)$$PATH
+ifeq ($(shell PATH="$(RUBY_PATH)" bundle --version >/dev/null 2>&1 && echo ok),ok)
+JEKYLL = export PATH="$(RUBY_PATH)"; { bundle check >/dev/null || bundle install; } && bundle exec jekyll
+else
+JEKYLL = docker run --rm $(DOCKER_ARGS) -v "$(CURDIR)":/site -v ufawkes-dev-gems:/usr/local/bundle -w /site ruby:3.3 \
+	bash -c 'bundle install --quiet && exec bundle exec jekyll "$$@"' jekyll
+serve: DOCKER_ARGS = -p 127.0.0.1:4000:4000 -p 127.0.0.1:35729:35729
+serve: SERVE_ARGS = --host 0.0.0.0
+endif
 
 build:
-	$(GEM) install bundler --conservative 2>/dev/null; bundle exec jekyll build
+	$(JEKYLL) build
 
 serve:
-	$(GEM) install bundler --conservative 2>/dev/null; bundle exec jekyll serve --livereload
+	$(JEKYLL) serve --livereload $(SERVE_ARGS)
 
 # GitOps targets
 pre-commit-setup: ## Install pre-commit hooks
