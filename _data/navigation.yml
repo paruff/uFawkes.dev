@@ -43,7 +43,7 @@ main:
   - title: "Blog"
     url: "/blog/"
   - title: "🟢 Dojo"
-    url: "https://paruff.github.io/uFawkesDojo/"
+    url: "https://dojo.ufawkes.dev/"
     external: true
     accent: true
   - title: "Roadmap"

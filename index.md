@@ -51,7 +51,7 @@ title: ""
 <section class="dojo-callout">
   <h2>🟢 Try the Fawkes Dojo</h2>
   <p>Interactive learning sandbox. Run real stacks in your browser — no install required.</p>
-  <a href="https://paruff.github.io/uFawkesDojo/" class="cta-button" target="_blank" rel="noopener noreferrer">Launch Dojo →</a>
+  <a href="https://dojo.ufawkes.dev/" class="cta-button" target="_blank" rel="noopener noreferrer">Launch Dojo →</a>
 </section>
 
 ## DORA AI Capabilities
@@ -127,7 +127,7 @@ title: ""
   <article class="capability-map__row">
     <div class="capability-map__capability">
       <h3>Graduation path: Fawkes platform</h3>
-      <p>The internal delivery platform (orchestration, Tekton CI, GitOps) that the composable stacks build on. Run locally on k3d; Alpha ships via tracer-bullet release.</p>
+      <p>The internal delivery platform (orchestration, Tekton CI, GitOps) that the composable stacks build on. Alpha: one service goes from commit to staging in a single run. Try it locally on k3d.</p>
     </div>
     <div class="capability-map__stacks">
       <a href="{{ '/fawkes/' | relative_url }}" class="badge badge--live">Fawkes</a>
