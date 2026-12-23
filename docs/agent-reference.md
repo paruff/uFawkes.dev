@@ -69,10 +69,9 @@ Deleted: `tailwind-tokens` (contradicts vanilla CSS), `astro-components`
 
 ### MCP servers (configured in `.opencode/opencode.json`)
 
-| Server         | URL                                     | Purpose                                    |
-| -------------- | --------------------------------------- | ------------------------------------------ |
-| GitHub MCP     | `https://api.githubcopilot.com/mcp/`    | Planning agent reads/creates GitHub issues |
-| Playwright MCP | `npx @playwright/mcp@latest --headless` | UX agent takes screenshots of live site    |
+| Server         | URL                                     | Purpose                                 |
+| -------------- | --------------------------------------- | --------------------------------------- |
+| Playwright MCP | `npx @playwright/mcp@latest --headless` | UX agent takes screenshots of live site |
 
 ### Recommended workflow per issue
 
