@@ -1,8 +1,8 @@
 ---
 name: content-strategy
-description: Content strategy for uFawkes.dev — narrative structure, page-level content hierarchy, tone guidelines, CTA copy patterns, and trust signal rules.
+description: "Content strategy for uFawkes.dev: narrative structure, page-level content hierarchy, tone, CTA copy patterns, and trust signal rules. Use when writing or editing page copy, headlines, calls to action, or meta descriptions."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Content Strategy — uFawkes.dev
@@ -37,8 +37,7 @@ Voice: confident engineer talking to engineers. Not a sales page. Not a startup 
 ## Homepage content structure
 
 ```
-[ H1: hidden sr-only "uFawkes" ]
-[ Hero: "Production platform engineering, open source." ]
+[ H1: the visible hero headline ]
 [ Subhead: 2 sentences — what it is and why it exists ]
 [ Primary CTA: "See the stacks ↓" — scrolls to stack family ]
 [ Stack Family: 5 cards — emoji, name, one-line hero, quick start ]

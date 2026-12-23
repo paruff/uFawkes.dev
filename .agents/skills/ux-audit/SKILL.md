@@ -1,8 +1,8 @@
 ---
 name: ux-audit
-description: Protocol for auditing uFawkes.dev pages — what to check, severity ranking, output format, and persona models. Used by UX and Planning agents to produce ranked, actionable findings.
+description: "Protocol for auditing uFawkes.dev pages: what to check, severity ranking, output format, and persona models. Use when asked to audit or review the usability of a live page and rank the findings."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # UX Audit Protocol — uFawkes.dev
@@ -111,12 +111,4 @@ Audited: [date]
 ### Summary
 P0: N | P1: N | P2: N | P3: N
 Recommended next: [issue description for Planning agent]
-```
-
-## Issue row format for Planning agent
-
-After audit, produce rows in this format for AGENTS.md Section 8:
-
-```
-| # | [Page]: [issue description — specific and actionable] | ⬜ Not started | [filename] — [location note] |
 ```

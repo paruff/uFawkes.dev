@@ -44,7 +44,7 @@ layout: default
     {% endif %}
   </section>
 
-  {% unless page.coming_soon %}
+  {% if page.coming_soon != true %}
     <section class="stack-grid stack-section">
       <article class="stack-card">
         <h2>Quick start</h2>
@@ -75,7 +75,7 @@ layout: default
         {% endfor %}
       </ul>
     </section>
-  {% endunless %}
+  {% endif %}
 
   {% if content != blank %}
     <section class="stack-section">

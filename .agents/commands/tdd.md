@@ -1,5 +1,5 @@
 ---
-description: Test-driven development: write failing tests first, then implement
+description: "Test-driven development: write failing tests first, then implement"
 agent: builder
 ---
 

@@ -1,8 +1,8 @@
 ---
 name: visual-design
-description: Visual design rules for uFawkes.dev — hierarchy, spacing rhythm, typography scale, color usage, and interaction patterns. All expressed in vanilla CSS/BEM constraints.
+description: "Visual design rules for uFawkes.dev: hierarchy, spacing rhythm, typography scale, color usage, and interaction patterns, in vanilla CSS/BEM. Use when choosing colors, type, spacing, or button, card and badge styles."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Visual Design — uFawkes.dev
@@ -106,7 +106,7 @@ transition:    border-color 150ms ease, box-shadow 150ms ease
 background:    #f06300 (Flame 500)
 color:         #061723 (Night), 5.62:1
 padding:       12px 24px
-border-radius: 6px
+border-radius: 8px
 font-size:     16px
 font-weight:   600
 border:        none
