@@ -95,6 +95,7 @@ gh project item-edit 1 --owner uFawkes --url <issue url> --field Status --value 
 - **Exact text matching** — quote the exact string to find including whitespace
 - **Await review** — Build agent proposes; Review agent approves; Build commits
 - **Never swallow a build/check error** — if `make build` or any validation step fails, surface the actual error rather than catching and continuing; a silently-caught failure looks identical to a clean pass and hides real breakage
+- **Code paths need a plan** — a PR touching a path in `.artifact-chain-paths` must also add or edit a `docs/ai-sdlc/<feature>/plan.md` with a `## Verification Strategy` section, or the required `Artifact Chain` check fails
 
 ### Liquid safety
 
