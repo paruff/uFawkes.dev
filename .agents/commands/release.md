@@ -1,5 +1,5 @@
 ---
-description: Run the weekly release checklist (triage, CHANGELOG, semver tag, GitHub Release, dev.to, LinkedIn, ufawkes.dev) and file the post-release DORA issue
+description: Run the weekly release checklist (triage, release PR, dev.to, LinkedIn, ufawkes.dev) and file the post-release DORA issue
 agent: operator
 ---
 
@@ -31,12 +31,7 @@ deliberately (`/release`) rather than selected by skill relevance.
 - [ ] Infra changes only: deployment readiness confirmed by the human releaser — no `delivery` agent or skill exists in this repository, so this is a human check by design
 - [ ] CHANGELOG.md exists in the target repo
 - [ ] `gh` CLI authenticated: `gh auth status`
-- [ ] Target repo and version confirmed: `REPO=paruff/REPO_NAME`, `VERSION=v0.x.y`
-
----
-
-> **Load trigger:** `"load release skill"` > **DORA:** AI Capability 4: Strong version control practices + Core: Continuous Delivery
-> **Token cost:** Low
+- [ ] Target repo and version confirmed: `REPO=uFawkes/REPO_NAME`, `VERSION=v0.x.y`
 
 ## Purpose
 
@@ -50,9 +45,7 @@ The fifth output — ufawkes.dev stack page update — is a one-line front matte
 ```
 README "Status" + "What This Is"
     │
-    ├─→ CHANGELOG entry (3-5 bullet points, past tense)
-    │
-    ├─→ GitHub Release notes (CHANGELOG + context sentences)
+    ├─→ CHANGELOG entry and GitHub Release notes (written by release-please)
     │
     ├─→ dev.to post (Why→What→How→Proof→Next structure, 400-800 words)
     │
@@ -69,7 +62,9 @@ README "Status" + "What This Is"
 | Bug fix, doc update, dependency update                 | PATCH (v0.x.y) | Fixing a broken healthcheck              |
 | Documentation only, no behavior change                 | PATCH          | README update, CONTRIBUTING.md filled in |
 
-When in doubt, PATCH. Never hold a PATCH for a MINOR.
+release-please picks the bump from the commit types and each repo's
+`release-please-config.json`. Use this table to check its choice. When in doubt,
+PATCH. Never hold a PATCH for a MINOR.
 
 ## Release Checklist
 
@@ -77,16 +72,16 @@ When in doubt, PATCH. Never hold a PATCH for a MINOR.
 
 ```bash
 # List open issues, check for blockers
-gh issue list --repo paruff/REPO_NAME --state open \
+gh issue list --repo uFawkes/REPO_NAME --state open \
   --json number,title,labels \
   --jq '.[] | "\(.number): \(.title) [\(.labels[].name // "unlabeled")]"'
 
 # Label blockers — STOP if any found, resolve first
-gh issue edit ISSUE_NUMBER --repo paruff/REPO_NAME --add-label "release-blocker"
+gh issue edit ISSUE_NUMBER --repo uFawkes/REPO_NAME --add-label "release-blocker"
 
 # Label future work
-gh issue edit ISSUE_NUMBER --repo paruff/REPO_NAME --add-label "v0.2"
-gh issue edit ISSUE_NUMBER --repo paruff/REPO_NAME --add-label "later"
+gh issue edit ISSUE_NUMBER --repo uFawkes/REPO_NAME --add-label "v0.2"
+gh issue edit ISSUE_NUMBER --repo uFawkes/REPO_NAME --add-label "later"
 ```
 
 **Gate:** If any `release-blocker` issues remain open, do not proceed. Resolve or
@@ -94,62 +89,38 @@ defer them first. A release with known blockers is not a release.
 
 ### Phase 2 — Document (15 min)
 
+release-please writes `CHANGELOG.md` from the commits, so don't edit it by hand.
+If the README "Status" section or a placeholder `CONTRIBUTING.md` needs work, fix
+it on a branch and open a PR.
+
 ```bash
-# Verify no uncommitted changes
-git status --short
-
-# Add CHANGELOG entry (edit manually or via agent)
-# Format:
-# ## [v0.x.y] - YYYY-MM-DD
-# ### Added
-# - Feature description (one line per item)
-# ### Changed
-# - What changed and why
-# ### Fixed
-# - Bug description
-# ### Security (include if any security fix)
-# - Security fix description
-# Omit empty sections.
-
-# Update README "Status" section to reflect current state
 # Check CONTRIBUTING.md is not a placeholder
 grep -q "\[Add contribution" CONTRIBUTING.md && \
   echo "WARNING: CONTRIBUTING.md is still a placeholder — fill it before release"
 ```
 
-### Phase 3 — Tag and publish (10 min)
+### Phase 3 — Publish through the release PR (10 min)
+
+Every suite repo runs release-please. It keeps a release PR open with the version
+bump and the CHANGELOG entry; merging that PR creates the tag and the GitHub
+Release. Don't tag, run `gh release create`, or push to `main`.
 
 ```bash
-export REPO="paruff/REPO_NAME"
-export VERSION="v0.x.y"
-export SUMMARY="one-line summary of this release"
+export REPO="uFawkes/REPO_NAME"
 
-# Commit release prep
-git add CHANGELOG.md README.md CONTRIBUTING.md
-git commit -m "chore(release): prepare ${VERSION}"
+# Find the release PR, then check its version, CHANGELOG and checks
+gh pr list --repo "${REPO}" --state open --search '"chore(main): release" in:title' \
+  --json number,title,url
+gh pr diff PR_NUMBER --repo "${REPO}"
+gh pr checks PR_NUMBER --repo "${REPO}"
+```
 
-# Tag
-git tag -a "${VERSION}" -m "Release ${VERSION}: ${SUMMARY}"
+**Gate:** stop here and ask a human to merge the release PR. After the merge,
+confirm the release exists:
 
-# Push
-git push origin main
-git push origin "${VERSION}"
-
-# Write release notes to temp file
-cat > /tmp/release-notes.md << EOF
-## ${VERSION}: ${SUMMARY}
-
-$(grep -A 20 "## \[${VERSION}\]" CHANGELOG.md | tail -n +2 | head -n 20)
-
-**Full changelog:** https://github.com/${REPO}/blob/main/CHANGELOG.md
-**Documentation:** https://ufawkes.dev/STACK_NAME/
-EOF
-
-# Create GitHub Release
-gh release create "${VERSION}" \
-  --repo "${REPO}" \
-  --title "${VERSION}: ${SUMMARY}" \
-  --notes-file /tmp/release-notes.md
+```bash
+export VERSION="v0.x.y" # from the release PR title
+gh release view "${VERSION}" --repo "${REPO}"
 ```
 
 ### Phase 4 — dev.to post draft (20 min)
@@ -205,32 +176,29 @@ Tags: #devops #platformengineering #dora #opensource #developerexperience
 
 ### Phase 6 — ufawkes.dev stack page (5 min)
 
-```bash
-# In the ufawkes.dev repo
-# Update the stack page front matter
-# File: typically _stacks/STACK_NAME.md or pages/STACK_NAME/index.md
+In the uFawkes.dev repo, update the front matter of `STACK_NAME/index.md` (for
+example `obs/index.md`) on a branch:
 
-# Change:
-#   coming_soon: true
-# To:
+```bash
+git checkout -b docs/STACK_NAME-release
+# Set in STACK_NAME/index.md:
 #   coming_soon: false
 #   latest_version: v0.x.y
 #   release_date: YYYY-MM-DD
-
-# Commit
-git add _stacks/STACK_NAME.md  # or equivalent path
-git commit -m "fix(STACK_NAME): update stack page for ${VERSION} release"
-git push origin main
+git add STACK_NAME/index.md
+git commit -m "docs(STACK_NAME): update stack page for ${VERSION} release"
+git push -u origin docs/STACK_NAME-release
+gh pr create
 ```
 
 ## Minimum Shippable Increment Rule
 
-| If...                             | Then the release is...                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Code change merged and tests pass | Feature/fix release                                                                                     |
-| Docs updated but no code change   | Documentation release (still tag and publish)                                                           |
-| No code or docs ready             | Decision post ("Why we chose X") — still publish to dev.to/LinkedIn                                     |
-| Nothing ready at all              | Skip the week — but write one sentence in CHANGELOG: "## [Unreleased] — No release this week: [reason]" |
+| If...                             | Then the release is...                                              |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Code change merged and tests pass | Feature/fix release                                                 |
+| Docs updated but no code change   | Documentation release (still publish)                               |
+| No code or docs ready             | Decision post ("Why we chose X") — still publish to dev.to/LinkedIn |
+| Nothing ready at all              | Skip the week                                                       |
 
 The weekly cadence is the publishing rhythm. Missing one week is fine.
 Missing three in a row signals a planning problem — file an issue.
@@ -240,13 +208,13 @@ Missing three in a row signals a planning problem — file an issue.
 ```json
 {
   "skill": "release",
-  "repo": "paruff/REPO_NAME",
+  "repo": "uFawkes/REPO_NAME",
   "version": "v0.x.y",
   "summary": "string",
   "blockers_resolved": true,
   "changelog_updated": true,
   "tag_pushed": true,
-  "github_release_url": "https://github.com/paruff/REPO/releases/tag/v0.x.y",
+  "github_release_url": "https://github.com/uFawkes/REPO/releases/tag/v0.x.y",
   "devto_draft_path": "drafts/devto-YYYY-MM-DD.md",
   "linkedin_draft_path": "drafts/linkedin-YYYY-MM-DD.md",
   "ufawkes_dev_updated": true,
@@ -259,9 +227,9 @@ Missing three in a row signals a planning problem — file an issue.
 
 ## Hand off to measure
 
-After the release skill's checklist completes, file a GitHub issue:
-`"measure: track DORA metrics for vVERSION post-release"`, labeled
-`dora-measurement`, so the `measure` agent picks it up on its next trigger.
+After the release skill's checklist completes, file an issue in
+`uFawkes/uFawkesObs`, which owns `/measure`:
+`"measure: track DORA metrics for vVERSION post-release"`, labeled `dora`.
 This cross-agent handoff is this agent's own responsibility, not the skill's.
 
 ## Output Format
@@ -270,38 +238,12 @@ This cross-agent handoff is this agent's own responsibility, not the skill's.
 {
   "agent": "release",
   "status": "complete | blocked | partial",
-  "repo": "paruff/REPO_NAME",
+  "repo": "uFawkes/REPO_NAME",
   "version": "v0.x.y",
   "blockers_found": 0,
   "changelog_updated": true,
   "tag_pushed": true,
-  "github_release_url": "https://github.com/paruff/REPO/releases/tag/v0.x.y",
-  "devto_draft": "path/to/draft.md",
-  "linkedin_draft": "path/to/linkedin-draft.md",
-  "ufawkes_dev_updated": true,
-  "measure_issue_filed": 42,
-  "next_version_suggested": "v0.x+1.0"
-}
-```
-
-## Success Criteria
-
-- [ ] All `release` skill success criteria met (blockers resolved, CHANGELOG,
-      tag/release published, dev.to + LinkedIn drafts, ufawkes.dev updated)
-- [ ] `/measure` issue filed
-
-## Output Format
-
-```json
-{
-  "agent": "release",
-  "status": "complete | blocked | partial",
-  "repo": "paruff/REPO_NAME",
-  "version": "v0.x.y",
-  "blockers_found": 0,
-  "changelog_updated": true,
-  "tag_pushed": true,
-  "github_release_url": "https://github.com/paruff/REPO/releases/tag/v0.x.y",
+  "github_release_url": "https://github.com/uFawkes/REPO/releases/tag/v0.x.y",
   "devto_draft": "path/to/draft.md",
   "linkedin_draft": "path/to/linkedin-draft.md",
   "ufawkes_dev_updated": true,

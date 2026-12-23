@@ -12,7 +12,7 @@
 | Key          | Value                                                                                        |
 | ------------ | -------------------------------------------------------------------------------------------- |
 | Site         | https://ufawkes.dev                                                                          |
-| Repo         | https://github.com/paruff/uFawkes.dev                                                        |
+| Repo         | https://github.com/uFawkes/uFawkes.dev                                                       |
 | Branch model | `main` is prod — every merge auto-deploys via GitHub Pages                                   |
 | Maintainer   | @paruff (Phil Ruff)                                                                          |
 | Purpose      | Public marketing + education site for the uFawkes open-source platform engineering ecosystem |
@@ -22,13 +22,13 @@
 ## 2. Tech stack (hard constraints — do not deviate)
 
 ```
-Generator : Jekyll 4.4.1 (GitHub Pages whitelist)
+Generator : Jekyll 4.4.1
 Theme     : minima (overridden via _layouts/, _includes/)
 Plugins   : jekyll-feed only — NO others
 CSS       : Vanilla CSS in assets/css/main.css (BEM naming, append-only)
 JS        : Vanilla JS only — assets/js/status.js — NO npm/webpack/bundler
 Templating: Liquid (Jekyll-flavored) — whitelisted filters only
-Deployment: GitHub Pages from main root — no build step needed locally
+Deployment: .github/workflows/deploy.yml builds with Jekyll and deploys to GitHub Pages
 Commands  : make serve  →  bundle exec jekyll serve --livereload
             make build  →  bundle exec jekyll build
 ```
@@ -67,21 +67,21 @@ server-side logic.
 - UI changes: read DESIGN.md first (tokens, components, do and don't)
 - Reviewing a PR: apply REVIEW.md (what is Important, verification, validation, security)
 
-Status lives only on [Project #7](https://github.com/users/paruff/projects/7):
+Status lives only on [the uFawkes org board](https://github.com/orgs/uFawkes/projects/1):
 no status labels, no ✅ in plans. Routing labels say who does the work, not its
 state. Work traces to `docs/ai-sdlc/<feature>/` intent → spec → plan; plans link
 issues, never list tasks. Statuses, Gate, lifecycle and owner decisions:
-[the board rules](https://github.com/paruff/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md#the-board-statuses-gates-and-moves).
+[the board rules](https://github.com/uFawkes/uFawkes.dev/blob/main/docs/ai-sdlc/suite-release/plan.md#the-board-statuses-gates-and-moves).
 
 ```bash
 # 1. Next item for an agent (label: the routing label you run as, claude-code or opencode)
-gh project item-list 7 --owner paruff --limit 300 --query 'status:"Ready for agent" is:open label:opencode' \
+gh project item-list 1 --owner uFawkes --limit 300 --query 'status:"Ready for agent" is:open label:opencode' \
   --format json --jq '.items | sort_by(.priority // "P9", .content.number) | .[:1][] | "\(.content.repository)#\(.content.number) \(.title)"'
 # 2. Waiting on a human, and which gate each waits on
-gh project item-list 7 --owner paruff --limit 300 --query 'status:"Needs human" is:open' \
+gh project item-list 1 --owner uFawkes --limit 300 --query 'status:"Needs human" is:open' \
   --format json --jq '.items[] | "\(.gate // "-")\t\(.content.repository)#\(.content.number) \(.title)"'
 # Move: "In Progress" before you start; "Needs human" plus Gate "PR review" when the PR is up
-gh project item-edit 7 --owner paruff --url <issue url> --field Status --value "In Progress"
+gh project item-edit 1 --owner uFawkes --url <issue url> --field Status --value "In Progress"
 ```
 
 ---
@@ -116,8 +116,10 @@ gh project item-edit 7 --owner paruff --url <issue url> --field Status --value "
 ### Commit format
 
 ```
-fix(scope): description (#issue-number)
+{type}(scope): description (#issue-number)
 ```
+
+Types: section 10, "Constrained commit types".
 
 Valid scopes: `index` `obs` `pipe` `dora` `sec` `devx` `learn` `css` `nav` `includes` `agents` `skills` `infra` `docs`
 
@@ -188,7 +190,7 @@ required checks. Ruleset changes are the owner's; an agent never bypasses them.
 #### Main CI guard
 
 Every PR targeting `main` must pass `main-ci-guard.yml` before merge.
-This workflow calls the reusable guard from `paruff/ufawkespipe` and enforces
+This workflow calls the reusable guard from `uFawkes/uFawkesPipe` and enforces
 branch protection policies, status checks, and merge readiness validation.
 
 #### Observability built-in

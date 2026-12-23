@@ -1,21 +1,23 @@
 ---
-description: Verify OpenCode configuration, model tiers, and provider health
+description: Verify OpenCode configuration, pinned agent models, determinism, and provider health
 agent: operator
 ---
 
 You are a configuration diagnostician for OpenCode. Perform a comprehensive
-health check on this setup. The canonical config lives in this repo's
-`opencode/` directory and is installed to `~/.config/opencode/` by
-`opencode/sync.sh` — check the **installed** files (that is what opencode
+health check on this setup. The canonical config lives in the
+uFawkesAI repository's `opencode/` directory, not in this repository, and is baked
+into the image's `~/.config/opencode/` by `opencode/bake.sh` there (on a host,
+your own config is yours) — check the **installed** files (that is what opencode
 boots from). Never print a full API key — first 8 characters only.
 
 ## 1. Check Core Configuration Files
 
-Verify existence and syntax of:
+Verify existence and syntax of (then, from a uFawkesAI checkout, run
+`bash opencode/validate.sh ~/.config/opencode` for the determinism invariants; if
+there is no checkout, report that check as skipped):
 
 - `~/.config/opencode/opencode.jsonc` (JSONC — validate by running
   `opencode debug config` and checking it exits 0)
-- `~/.config/opencode/tiers.json` (pure JSON — `python3 -m json.tool <file>`)
 - `~/.config/opencode/fallback.json` (pure JSON — `python3 -m json.tool <file>`)
 
 For each file, report: exists (yes/no), valid syntax (yes/no).
@@ -35,12 +37,13 @@ Use `!echo $VARIABLE | head -c 8` (first chars only, never the full key):
 - `OPENCODE_ZEN_TOKEN` — unset is fine if auth is stored via `opencode auth`.
 
 Also confirm `opencode-antigravity-auth` is registered (step 4) — without it
-the `google/*` tier models have no quota source.
+the `google/*` models have no quota source.
 
-## 3. Validate Tier Model Availability
+## 3. Validate Agent Model Availability
 
-Parse the active preset in `tiers.json` and list each tier's model ID
-(`@fast`, `@medium`, `@heavy`). For each ID:
+List the default `model` and each `agent.<name>.model` in the installed
+`opencode.jsonc` (there is no tier routing — one explicit model per agent).
+For each ID:
 
 - verify it is **declared** in the installed `opencode.jsonc` under
   `provider.<name>.models` (model definitions must live there — the auth
@@ -52,7 +55,6 @@ Parse the active preset in `tiers.json` and list each tier's model ID
 
 Verify the `plugin` array in the installed `opencode.jsonc` contains:
 
-- `opencode-tui-model-router`
 - `opencode-auto-fallback`
 - `opencode-antigravity-auth`
 - `superpowers@git+https://github.com/obra/superpowers.git#<40-hex SHA>`
