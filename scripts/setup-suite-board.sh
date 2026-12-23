@@ -31,7 +31,7 @@ set_field() {                                            # <repo> <number> <fiel
 }
 move() { set_field "$1" "$2" Status "$3"; } # <repo> <number> <status>
 comment_once() {                            # <repo> <number> <marker> <body>
-  if gh issue view "$2" --repo "$OWNER/$1" --json comments --jq '.comments[].body' | grep -qF "$3"; then
+  if grep -qF "$3" < <(gh issue view "$2" --repo "$OWNER/$1" --json comments --jq '.comments[].body'); then
     log "  comment already on $1#$2"
   else
     run gh issue comment "$2" --repo "$OWNER/$1" --body "$4" > /dev/null
@@ -89,7 +89,7 @@ fi
 
 # --- 2. Gate field ------------------------------------------------------------------------
 log "Gate field"
-if gh project field-list "$P" --owner "$OWNER" --format json --jq '.fields[].name' | grep -qx Gate; then
+if grep -qx Gate < <(gh project field-list "$P" --owner "$OWNER" --format json --jq '.fields[].name'); then
   log "  already exists"
 else
   run gh project field-create "$P" --owner "$OWNER" --name Gate --data-type SINGLE_SELECT \
@@ -103,7 +103,7 @@ for repo in uFawkes.dev uFawkesAI uFawkesObs uFawkesPipe uFawkesDevX uFawkesDojo
 done
 # Status lives on the board. No open fawkes issue carries these (checked 2026-10-24).
 for l in status-blocked status-ready status-testing; do
-  if gh label list --repo "$OWNER/fawkes" --search "$l" --json name --jq '.[].name' | grep -qx "$l"; then
+  if grep -qx "$l" < <(gh label list --repo "$OWNER/fawkes" --search "$l" --json name --jq '.[].name'); then
     run gh label delete "$l" --repo "$OWNER/fawkes" --yes
   fi
 done
