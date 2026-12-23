@@ -3,8 +3,8 @@ layout: stack
 title: Fawkes
 stack_name: Fawkes
 stack_color: amber
-description: "Fawkes — the internal delivery platform behind the uFawkes stacks. Orchestration, Tekton CI, GitOps. Runs locally on k3d; Alpha ships via tracer-bullet release."
-hero: The platform behind the stacks. Pre-alpha, runs on your laptop.
+description: "Fawkes — the internal delivery platform behind the uFawkes stacks. Orchestration, Tekton CI, GitOps. Alpha: one service goes from commit to staging in a single run. Try it locally on k3d."
+hero: The platform behind the stacks. Alpha, and you can try it on your laptop.
 summary: Fawkes is the core internal delivery platform (orchestration, Tekton CI, GitOps). The composable uFawkes stacks cover observability, delivery and developer experience.
 coming_soon: false
 repo_url: https://github.com/paruff/fawkes
@@ -30,9 +30,13 @@ compose_with:
   - name: uFawkesDevX
     url: /devx/
     description: Extend with golden paths and developer experience workflows.
-notify_title: Get notified at the Alpha release
-notify_copy: Fawkes is pre-alpha (v0.3.95). Local evaluation on k3d works; cloud production does not yet. Leave your email and we'll write when Alpha ships. The repo and its Known Limitations page are public now.
+notify_title: Get notified at the next release
+notify_copy: Fawkes is Alpha. One service goes from commit to staging in a single run, and local evaluation on k3d works; production use does not yet. Leave your email and we'll write at the next release. The repo and its Known Limitations page are public now.
 ---
+
+## What Alpha covers
+
+Alpha shipped in December 2026. An example service goes from a commit to staging in one run, and two of its DORA metrics, deployment frequency and lead time, can be read in Grafana. Production use is not covered yet. The next release is 0.4, Golden paths you can trust. The [compatibility page](/compatibility/) lists the current version.
 
 ## Try it locally
 

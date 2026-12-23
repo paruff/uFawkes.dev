@@ -253,7 +253,7 @@ next_guide_title: Next Guide Title
 - title: Blog
   url: /blog/
 - title: "🟢 Dojo"
-  url: https://paruff.github.io/uFawkesDojo/
+  url: https://dojo.ufawkes.dev/
   external: true
 ```
 
@@ -306,7 +306,7 @@ gemini
 | AI Capabilities      | https://ufawkes.dev/learn/ai-capabilities.html      |
 | Observability Primer | https://ufawkes.dev/learn/observability-primer.html |
 | Blog                 | https://ufawkes.dev/blog/                           |
-| Fawkes Dojo          | https://paruff.github.io/uFawkesDojo/               |
+| Fawkes Dojo          | https://dojo.ufawkes.dev/                           |
 | GitHub Sponsors      | https://github.com/sponsors/paruff                  |
 | Email form (Tally)   | https://tally.so/embed/ODbbpR                       |
 

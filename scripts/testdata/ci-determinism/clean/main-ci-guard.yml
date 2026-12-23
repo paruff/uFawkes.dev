@@ -23,4 +23,4 @@ name: Main CI Guard
 on: [pull_request]
 jobs:
   guard:
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-main-ci-guard.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-main-ci-guard.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
