@@ -47,7 +47,7 @@ selected=()
 for entry in "${SUITES[@]}"; do
   name="${entry%% *}"
   pattern="${entry#* }"
-  if [[ $# -eq 0 ]] || printf '%s\n' "$@" | grep -qE "$pattern|^scripts/run-unit-tests\.sh$"; then
+  if [[ $# -eq 0 ]] || grep -qE "$pattern|^scripts/run-unit-tests\.sh$" < <(printf '%s\n' "$@"); then
     selected+=("${UNIT_TESTS_DIR:-scripts}/$name.sh")
   fi
 done
