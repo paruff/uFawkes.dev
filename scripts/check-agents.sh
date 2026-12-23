@@ -50,7 +50,7 @@ for agent in "${EXPECTED[@]}"; do
   fi
 
   # Frontmatter must be delimited and parseable.
-  if ! head -1 "$file" | grep -q '^---$'; then
+  if ! grep -q '^---$' < <(head -1 "$file"); then
     bad "$agent: no YAML frontmatter"
     continue
   fi

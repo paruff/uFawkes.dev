@@ -59,7 +59,7 @@ expect() {
     return
   fi
   if [ -n "$rule" ] && [ "$want" -ne 0 ]; then
-    if ! printf '%s' "$out" | grep -q "$rule"; then
+    if ! grep -q "$rule" <<< "$out"; then
       no "$label (expected rule '$rule' in output)" "$(printf '%s' "$out" | head -3 | tr '\n' ' ')"
       return
     fi
