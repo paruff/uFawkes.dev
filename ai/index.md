@@ -24,7 +24,7 @@ compose_with:
     url: /pipe/
     description: Run the agent's changes through CI/CD with security checks built in.
   - name: uFawkesDojo
-    url: https://paruff.github.io/uFawkesDojo/
+    url: https://dojo.ufawkes.dev/
     description: Practice the workflow in a hands-on lab.
 ---
 

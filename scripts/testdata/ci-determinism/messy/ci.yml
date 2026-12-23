@@ -26,7 +26,7 @@ jobs:
   lint:
     uses: paruff/ufawkespipe/.github/workflows/reusable-lint.yml@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
   test:
-    uses: paruff/uFawkesPipe/.github/workflows/reusable-tests.yml@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-tests.yml@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
   hooks:
     runs-on: ubuntu-latest
     container: ubuntu:latest
