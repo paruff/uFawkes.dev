@@ -1,8 +1,8 @@
 ---
 name: component-workflow
-description: Full lifecycle for uFawkes components — anatomy definition, implementation spec, styling rules, and Jekyll/Liquid integration patterns. For UI and Build agents.
+description: "Full lifecycle for uFawkes.dev components: anatomy, implementation spec, styling rules, and Jekyll/Liquid integration patterns. Use when adding or changing a reusable UI component or an include."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Component Workflow
@@ -67,16 +67,9 @@ Stack pages use front matter arrays rendered by `_layouts/stack.html`:
 ### Liquid template rules for components
 
 - Use `{% if page.key %}...{% endif %}` for optional sections
-- Never use `{% unless %}` — use `{% if page.key == false %}`
+- Never use `{% unless %}` — use `{% if page.key != true %}` (a missing key is not equal to `false`)
 - Conditional classes: `class="component{% if page.coming_soon %} component--soon{% endif %}"`
 
-## Current component inventory
+## Component rules
 
-| Component         | Status  | BEM class          | Location                   |
-| ----------------- | ------- | ------------------ | -------------------------- |
-| Stack card        | Exists  | .stack-card (TBD)  | index.md inline            |
-| Nav dropdown      | Exists  | (minima override)  | \_includes/header.html     |
-| Quick start block | Exists  | (unstyled)         | \_layouts/stack.html       |
-| Dojo callout      | Planned | .dojo-callout      | index.md + main.css        |
-| Guide meta        | Planned | .guide-meta        | \_includes/guide-meta.html |
-| Live badge        | Exists  | .badge--live (TBD) | inline                     |
+See the Components section of `DESIGN.md`.

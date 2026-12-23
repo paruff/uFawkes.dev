@@ -2,7 +2,7 @@
 name: shift-left-fix
 description: Fix failing pre-commit hooks or a red CI hook job — the mechanical failures only (lint, format, schema, commit message), proven by rerunning the same hook — and hand tests, security findings and anything unknown to a person. Use when the agent gate blocks a stop, a commit or push is rejected by a hook, or Pre-flight fails.
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Shift-left fix

@@ -1,8 +1,8 @@
 ---
 name: design-system-workflow
-description: Process for evolving the Fawkes Design System (FDS) — token definition, pattern library maintenance, compliance checking, and documentation. Currently in bootstrap phase.
+description: "Process for evolving the Fawkes Design System (FDS): token definition, pattern library maintenance, compliance checking, and documentation. Use when adding or changing a design token or shared pattern, or checking CSS against the tokens."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Design System Workflow — Fawkes Design System (FDS)
@@ -15,7 +15,7 @@ A first token set now exists: `DESIGN.md` and `design/tokens.json` (canonical, c
 
 1. **Identify** — UX or UI agent uses a value (e.g. `#4f46e5`) in a spec
 2. **Name** — Design-System agent assigns a semantic name (`color-brand`)
-3. **Document** — Add to token table in this skill
+3. **Document** — Add to `design/tokens.json` and `DESIGN.md`
 4. **Canonicalize** — Planning agent adds to AGENTS.md Section 6
 5. **Enforce** — Review agent checks all new CSS against canonical values
 

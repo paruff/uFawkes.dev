@@ -1,8 +1,8 @@
 ---
 name: responsive-layout
-description: Responsive layout patterns for uFawkes.dev — canonical breakpoints, grid patterns, mobile-first rules, and common layout specs in vanilla CSS/BEM.
+description: "Responsive layout patterns for uFawkes.dev: canonical breakpoints, grid patterns, mobile-first rules, and common layout specs in vanilla CSS/BEM. Use when building or fixing a layout, grid, or navigation at tablet or mobile widths."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Responsive Layout — uFawkes.dev
@@ -113,4 +113,4 @@ At ≤767px:
 - Dropdown becomes full-width
 - Logo remains visible
 
-Current `assets/js/nav.js` handles dropdown. Check before adding new nav JS.
+The menu script is inline in `_includes/header.html`. Check it before adding new nav JS.

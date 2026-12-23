@@ -43,20 +43,20 @@ Run `./consolidate-agents.sh` to execute it.
 Skills live at `~/.config/opencode/skills/`. Agents load them on demand.
 Permission overrides in `.opencode/opencode.json` (tailwind-tokens: deny, astro-components: deny).
 
-| Skill                      | Used by           | Purpose                                                                          |
-| -------------------------- | ----------------- | -------------------------------------------------------------------------------- |
-| `jekyll-site-conventions`  | ALL agents        | Hard constraints: stack, plugins, CSS rules, Liquid safety, commit format        |
-| `ux-audit`                 | ux, planning      | Audit protocol: what to check, severity ranking (P0–P3), output format           |
-| `accessibility-workflow`   | ux, ui, review    | Three-phase: audit → remediate → verify. WCAG AA rules + CSS patterns            |
-| `visual-design`            | ui, design-system | Typography scale, spacing rhythm, color tokens, component visual rules           |
-| `component-workflow`       | ui, build         | Component anatomy → spec → Jekyll/Liquid integration patterns                    |
-| `responsive-layout`        | ui, build         | Canonical breakpoints (767px/640px), grid patterns, touch targets                |
-| `design-system-workflow`   | design-system     | Token lifecycle, pattern library, compliance checking. PR 3 deferred             |
-| `content-strategy`         | ux, planning      | Narrative framework (Why→What→How→Proof→Next), tone, CTA copy, trust signals     |
-| `cross-agent-coordination` | planning, all     | Handoff protocol, dependency sequencing, parallel task rules                     |
-| `planning-workflow`        | planning          | P0–P3 prioritization, sprint sequencing, success criteria                        |
-| `code-quality`             | review, build     | Liquid/HTML/CSS linting rules, build quality gates                               |
-| `issue-format`             | planning          | Section 8 table format, Section 12 handoff, GitHub issue template, commit format |
+| Skill                      | Used by           | Purpose                                                                      |
+| -------------------------- | ----------------- | ---------------------------------------------------------------------------- |
+| `jekyll-site-conventions`  | ALL agents        | Hard constraints: stack, plugins, CSS rules, Liquid safety, commit format    |
+| `ux-audit`                 | ux, planning      | Audit protocol: what to check, severity ranking (P0–P3), output format       |
+| `accessibility-workflow`   | ux, ui, review    | Three-phase: audit → remediate → verify. WCAG AA rules + CSS patterns        |
+| `visual-design`            | ui, design-system | Typography scale, spacing rhythm, color tokens, component visual rules       |
+| `component-workflow`       | ui, build         | Component anatomy → spec → Jekyll/Liquid integration patterns                |
+| `responsive-layout`        | ui, build         | Canonical breakpoints (767px/640px), grid patterns, touch targets            |
+| `design-system-workflow`   | design-system     | Token lifecycle, pattern library, compliance checking. PR 3 deferred         |
+| `content-strategy`         | ux, planning      | Narrative framework (Why→What→How→Proof→Next), tone, CTA copy, trust signals |
+| `cross-agent-coordination` | planning, all     | Handoff protocol, dependency sequencing, parallel task rules                 |
+| `planning-workflow`        | planning          | P0–P3 prioritization, sprint sequencing, success criteria                    |
+| `code-quality`             | review, build     | Liquid/HTML/CSS linting rules, build quality gates                           |
+| `issue-format`             | planning          | GitHub issue template and commit message format                              |
 
 ### Consolidated from 29 → 12 skills
 

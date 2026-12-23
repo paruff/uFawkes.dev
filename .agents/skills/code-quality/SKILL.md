@@ -1,8 +1,8 @@
 ---
 name: code-quality
-description: Code quality standards for uFawkes.dev — Jekyll/Liquid linting rules, CSS validation, HTML structure checks, and review thresholds. Used by Review and Build agents.
+description: "Code quality standards for uFawkes.dev: Liquid rules, CSS and HTML structure checks, and review thresholds. Use when reviewing a change to a template, page or stylesheet, or checking your own before a PR."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Code Quality — uFawkes.dev
@@ -88,6 +88,6 @@ All must pass before Review agent approves:
 
 ## Commit quality
 
-Format: `fix(scope): description (#N)` — every field required.
+Format: `{type}(scope): description (#N)` — every field required.
 One file per commit. No "WIP" commits to main.
 Commit messages are permanent — write them for the person reading git log in 6 months.

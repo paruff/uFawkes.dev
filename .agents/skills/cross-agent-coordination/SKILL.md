@@ -1,8 +1,8 @@
 ---
 name: cross-agent-coordination
-description: Handoff protocol, dependency sequencing, and parallel task rules for the uFawkes agent team. Ensures agents don't conflict, block each other, or duplicate work.
+description: "Handoff protocol, dependency sequencing, and parallel task rules for agents working on uFawkes.dev. Use when handing work from one agent to another or splitting work across agents in parallel."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Cross-Agent Coordination

@@ -1,23 +1,23 @@
 ---
 name: jekyll-site-conventions
-description: Hard constraints for uFawkes.dev — Jekyll stack, GitHub Pages limits, Liquid safety rules, CSS conventions, front matter patterns, and commit format. Load this skill before any implementation task.
+description: "Hard constraints for uFawkes.dev: Jekyll stack, GitHub Pages limits, Liquid safety rules, CSS conventions, front matter patterns, and commit format. Use before changing any page, layout, include, stylesheet, or script on the site."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Jekyll Site Conventions — uFawkes.dev
 
 ## Stack (never deviate)
 
-| Layer      | Value                                                           |
-| ---------- | --------------------------------------------------------------- |
-| Generator  | Jekyll 4.4.1                                                    |
-| Theme      | minima (overridden via `_layouts/`, `_includes/`)               |
-| Plugins    | `jekyll-feed` ONLY — no others                                  |
-| CSS        | Vanilla CSS in `assets/css/main.css` — BEM naming — append-only |
-| JS         | Vanilla JS only in `assets/js/nav.js`                           |
-| Templating | Liquid (Jekyll-flavored) — whitelisted filters only             |
-| Deployment | GitHub Pages from `main` root — no build step                   |
+| Layer      | Value                                                                                    |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| Generator  | Jekyll 4.4.1                                                                             |
+| Theme      | minima (overridden via `_layouts/`, `_includes/`)                                        |
+| Plugins    | `jekyll-feed` ONLY — no others                                                           |
+| CSS        | Vanilla CSS in `assets/css/main.css` — BEM naming — append-only                          |
+| JS         | Vanilla JS only — `assets/js/status.js`; nav script is inline in `_includes/header.html` |
+| Templating | Liquid (Jekyll-flavored) — whitelisted filters only                                      |
+| Deployment | `.github/workflows/deploy.yml` builds and deploys to GitHub Pages                        |
 
 **Never introduce:** npm, webpack, Vite, Tailwind, SCSS build pipeline, CSS custom properties (variables), React, Astro, Vue, Jekyll plugins not on GitHub Pages whitelist, or any server-side logic.
 
@@ -118,8 +118,8 @@ stack_name: Obs
 hero: "One-line hero text."
 summary: "One-line summary for cards"
 coming_soon: false
-repo_url: https://github.com/paruff/ufawkes-obs
-repo_name: ufawkes-obs
+repo_url: https://github.com/uFawkes/uFawkesObs
+repo_name: uFawkes/uFawkesObs
 screenshot_placeholder: false
 features:
   - Feature one
@@ -144,11 +144,11 @@ excerpt: "One-sentence excerpt."
 ---
 ```
 
-### Learn guides (.html extension, not .md)
+### Learn guides (source is `.md`, URL ends in `.html`)
 
 ```yaml
 ---
-layout: default
+layout: page
 title: "Guide Title"
 description: "Guide-specific meta description"
 read_time: 5
@@ -181,7 +181,7 @@ next_guide_title: Next Guide Title
 ## Commit format
 
 ```
-fix(scope): description (#issue-number)
+{type}(scope): description (#issue-number)
 ```
 
 Valid scopes: `index` `obs` `pipe` `dora` `sec` `devx` `learn` `css` `nav` `includes` `agents` `skills` `infra`
@@ -195,15 +195,14 @@ uFawkes.dev/
 ├── AGENTS.md
 ├── _config.yml
 ├── _data/navigation.yml
-├── _data/maintainer.yml
 ├── _includes/header.html
-├── _layouts/{default,home,post,stack}.html
+├── _layouts/{default,home,stack}.html
 ├── _posts/
 ├── assets/css/main.css      ← ALL styles, append-only
-├── assets/js/nav.js
+├── assets/js/status.js
 ├── blog/index.md
 ├── {obs,pipe,dora,sec,devx}/index.md
-├── learn/{index.md,dora-primer.html,ai-capabilities.html,observability-primer.html}
+├── learn/{index,dora-primer,ai-capabilities,observability-primer,vibe-coding-to-agentic}.md
 ├── index.md
 ├── CNAME
 ├── Gemfile

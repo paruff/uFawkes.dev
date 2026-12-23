@@ -1,8 +1,8 @@
 ---
 name: accessibility-workflow
-description: Three-phase accessibility workflow for uFawkes.dev — audit (find issues), remediate (fix specifications), verify (confirm compliance). Covers WCAG AA, Jekyll/HTML patterns, and vanilla CSS focus states.
+description: "Three-phase accessibility workflow for uFawkes.dev: audit, remediate, verify. Covers WCAG AA, Jekyll/HTML patterns, and vanilla CSS focus states. Use when checking or fixing accessibility: contrast, keyboard navigation, focus rings, headings, alt text, or reduced motion."
 license: MIT
-compatibility: opencode
+compatibility: Claude Code, OpenCode
 ---
 
 # Accessibility Workflow — uFawkes.dev
@@ -15,7 +15,7 @@ Target: **WCAG 2.1 AA** minimum. AAA where achievable without design compromise.
 
 **Structure**
 
-- [ ] One `<h1>` per page (no double H1 — see issue #1 in tracker)
+- [ ] One `<h1>` per page (no double H1)
 - [ ] Heading levels sequential: h1 → h2 → h3, no skips
 - [ ] Landmark regions present: `<header>`, `<main>`, `<nav>`, `<footer>`
 - [ ] Skip-to-content link at top of page
@@ -73,8 +73,7 @@ Target: **WCAG 2.1 AA** minimum. AAA where achievable without design compromise.
 | `#15803d` (green, pass)        | `#ffffff`  | 5.02:1  | ✅ AA                                  |
 | `#111827`                      | `#f9fafb`  | 16.98:1 | ✅ AAA                                 |
 
-Ratios computed from the hex values (WCAG relative luminance); an earlier
-version of this table listed `#16a34a` at 4.7:1, which is wrong. The palette
+Ratios computed from the hex values (WCAG relative luminance). The palette
 and its checked pairs live in `DESIGN.md` and `design/tokens.json`; run
 `make design-check` after changing a colour there.
 
@@ -115,17 +114,7 @@ Add to `assets/css/main.css` (append only):
 }
 ```
 
-Use `.sr-only` for: duplicate H1 text, icon button labels, "opens in new tab" notices.
-
-### Double H1 fix (issue #1)
-
-```html
-<!-- Replace this in index.md: -->
-# uFawkes
-
-<!-- With this: -->
-<span class="sr-only">uFawkes</span>
-```
+Use `.sr-only` for: icon button labels, "opens in new tab" notices.
 
 ### Skip navigation
 
