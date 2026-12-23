@@ -30,7 +30,7 @@ fi
 # Conventional Commits regex (mirrors reusable-preflight.yml line 150)
 CONVENTIONAL_REGEX='^(feat|fix|docs|style|refactor|test|chore|ci|perf|build|revert)(\(.+\))?: .{1,72}$'
 
-if ! echo "$SUBJECT" | grep -qE "$CONVENTIONAL_REGEX"; then
+if ! grep -qE "$CONVENTIONAL_REGEX" <<< "$SUBJECT"; then
   echo ""
   echo "❌ Commit message does not follow Conventional Commits format:"
   echo "   \"$SUBJECT\""
