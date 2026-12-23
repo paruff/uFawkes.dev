@@ -91,7 +91,8 @@ import base64, datetime, json, os, re, subprocess, sys, yaml
 work, json_out, owner, repos = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 REUSABLES = {"reusable-build", "reusable-lint", "reusable-security-scanning", "reusable-dependency-review",
              "reusable-tests", "reusable-preflight", "reusable-main-ci-guard"}
-PIPE = re.compile(r"^paruff/ufawkespipe/\.github/workflows/[^@]+@(.+)$", re.I)
+# Repos that have not moved their calls since the org transfer still name paruff.
+PIPE = re.compile(r"^(?:paruff|ufawkes)/ufawkespipe/\.github/workflows/[^@]+@(.+)$", re.I)
 SHA = re.compile(r"^[0-9a-f]{40}$")
 # `always()` or `${{ always() }}`, nothing else: `!always()` and `always() && x` don't stamp a failed run.
 ALWAYS = re.compile(r"^(?:always\(\)|\$\{\{\s*always\(\)\s*\}\})$")

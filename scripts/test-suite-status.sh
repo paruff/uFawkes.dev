@@ -252,11 +252,12 @@ check "an open issue the board calls Done is flagged" '.hygiene.done_but_open | 
 check "a closed issue the board doesn't call Done is flagged" '.hygiene.closed_not_done | map(.number) == [2]' "$TMP/out-drift.json"
 check "off-board blocker/security issues are flagged, matched on repo and number" '.hygiene.off_board | map("\(.repo)#\(.number)") == ["a#5","b#4"]' "$TMP/out-drift.json"
 check "an unlabelled off-board issue is not" '.hygiene.off_board | map(.number) | index(6) | not' "$TMP/out-drift.json"
-grep -q '^::warning title=Board drift::Done on the board but still open: a#1$' "$TMP/drift.log" \
-  && echo "  ok   drift prints an Actions warning" || {
+if grep -q '^::warning title=Board drift::Done on the board but still open: a#1$' "$TMP/drift.log"; then
+  echo "  ok   drift prints an Actions warning"
+else
   echo "  FAIL drift should print an Actions warning"
   fails=$((fails + 1))
-}
+fi
 check "no drift, no flags" '.hygiene == {"done_but_open":[],"closed_not_done":[],"off_board":[]}' "$TMP/out.json"
 
 # AC-STATUS-03: a broken script (bad YAML) exits non-zero.
