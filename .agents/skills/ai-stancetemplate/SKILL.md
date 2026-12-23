@@ -25,13 +25,13 @@ fills the three-bucket framework, and writes the file. Total time: under 15 minu
 
 Before generating, confirm:
 
-| Input | Where to find it | Required? |
-|---|---|---|
-| Repo name | Current working directory / git remote | ✅ |
-| Primary persona using this repo | Persona reference table in `discovery` skill | ✅ |
-| Any repo-specific prohibited uses | Human judgment call | ✅ |
-| Any tools NOT in the suite defaults | Human input | Optional |
-| Compliance requirements (SOC2, GDPR, etc.) | Project context | Optional |
+| Input                                      | Where to find it                             | Required? |
+| ------------------------------------------ | -------------------------------------------- | --------- |
+| Repo name                                  | Current working directory / git remote       | ✅        |
+| Primary persona using this repo            | Persona reference table in `discovery` skill | ✅        |
+| Any repo-specific prohibited uses          | Human judgment call                          | ✅        |
+| Any tools NOT in the suite defaults        | Human input                                  | Optional  |
+| Compliance requirements (SOC2, GDPR, etc.) | Project context                              | Optional  |
 
 ## Generation Steps
 

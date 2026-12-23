@@ -14,17 +14,20 @@ compatibility: opencode
 ```
 
 ### Status values (copy exactly)
+
 - `⬜ Not started`
 - `🔄 In progress`
 - `✅ Done`
 
 ### Rules
+
 - One issue = one file. If a task spans two files, create two rows.
 - Description must be actionable: "Replace X with Y in Z" not "Fix homepage"
 - Notes must name the exact file and location
 - Issue numbers are sequential — never reuse a number
 
 ### Example rows
+
 ```
 | 1 | Fix double H1 — change `# uFawkes` to `<span class="sr-only">uFawkes</span>` | ✅ Done | index.md line 1 after front matter |
 | 9 | Replace 5× "GitHub repo coming soon" with single consolidated notice | 🔄 In progress | index.md — Stack Family section |
@@ -77,6 +80,7 @@ fix(scope): description (#issue-number)
 ```
 
 Valid scopes:
+
 ```
 index     obs       pipe      dora
 sec       devx      learn     css
@@ -85,6 +89,7 @@ infra     docs
 ```
 
 Examples:
+
 ```
 fix(index): remove zero-star social proof badges (#3)
 fix(css): append .dojo-callout styles to main.css (#5)
