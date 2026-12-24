@@ -3,8 +3,8 @@ layout: stack
 title: uFawkesObs
 stack_name: uFawkesObs
 stack_color: blue
-description: "Deploy Prometheus + Grafana observability in 60 seconds. DORA dashboards, AI metrics, and deployment-event collectors for GitHub Actions and Woodpecker CI."
-hero: Prometheus + Grafana + AI observability. 60 seconds to running.
+description: "Run Prometheus + Grafana observability on your laptop. DORA dashboards, AI metrics, and deployment-event collectors for GitHub Actions and Woodpecker CI."
+hero: See what a running platform tells you, on your own laptop.
 summary: Operational telemetry, unified DORA dashboards, and AI delivery visibility in one starter stack.
 repo_url: https://github.com/paruff/ufawkesobs
 repo_name: paruff/ufawkesobs
@@ -18,7 +18,9 @@ features:
 quick_start:
   - git clone https://github.com/paruff/ufawkesobs.git
   - cd ufawkesobs
-  - docker compose up -d
+  - "cp .env.example .env   # then set a Grafana user and password in .env"
+  - "make init   # on Linux, also run the chown commands it prints"
+  - make up
 compose_with:
   - name: uFawkesPipe
     url: /pipe/
