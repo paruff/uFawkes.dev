@@ -239,6 +239,14 @@
   run: ""
   evidence: ""
 
+# Rolling: one learner per release, never a gate on a stack's tag.
+- id: AC-DOJO-05
+  release: Dojo labs
+  title: Someone other than the maintainer finishes the lab
+  check: manual
+  run: ""
+  evidence: ""
+
 # Rolling, from the 2026-11-13 suite audit. Kept after AC-DOJO-04 so neither
 # holds "Next release". "Suite contracts" is not a Project #7 Release option;
 # no issue carries it. Each becomes `check: command` when its script lands.
