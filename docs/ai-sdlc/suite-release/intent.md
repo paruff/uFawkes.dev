@@ -1,7 +1,7 @@
 # Intent: uFawkes Suite Release
 
-**Owner:** @paruff | **Created:** 2026-09-27 | **Revised:** 2026-11-09 |
-**Status:** Draft | **Revision:** 5
+**Owner:** @paruff | **Created:** 2026-09-27 | **Revised:** 2026-12-24 |
+**Status:** Draft | **Revision:** 6
 
 ## The suite repos
 
@@ -57,13 +57,17 @@ out. Since then:
 
 ## Goals
 
-1. **External adoption.** Small-to-medium teams (3–15 engineers) can install
-   a stack from its README, or learn it from the Dojo, and succeed without
-   help.
-2. **Portfolio/credibility.** The suite reads as one coherent,
+1. **Learning.** An engineer moving into platform work can bring up a uFawkes
+   plane, finish its Dojo lesson without help, and come back for another
+   (owner, 2026-12-24: the suite is for learning; fawkes is the whole platform,
+   moving toward an AI software factory).
+2. **Team adoption, second.** Small-to-medium teams (3–15 engineers) can
+   install a stack from its README and succeed without help. It never holds
+   up goal 1.
+3. **Portfolio/credibility.** The suite reads as one coherent,
    research-backed platform engineering story across ufawkes.dev, LinkedIn
    and dev.to, and no public claim is contradicted by a repo.
-3. **Cheap, safe execution.** Claude Code owns the goals: decisions,
+4. **Cheap, safe execution.** Claude Code owns the goals: decisions,
    releases, security, and anything that needs a real run to verify.
    Bounded tasks go to OpenCode on free models (MiMo V2.6 Flash, Nemotron 3
    Ultra), so a solo maintainer can move seven repos.
@@ -149,7 +153,10 @@ uFawkesDevX `v1.0.0`–`v1.2.0` were tagged before their criteria passed.
   dashboard UIDs and DORA metric names may change in a minor release, and
   the release notes must say so.
 - **Adoption signals:** GitHub stars/forks, and issues or PRs from anyone
-  other than @paruff, tracked in each release's `measure:` issue.
+  other than @paruff, tracked in each release's `measure:` issue. Since
+  revision 6 the first signals are learners: how many tried a lesson, how many
+  finished it without help, and how many started another within two weeks.
+  Stars show attention, not learning.
 - **uFawkesRes is deprecated, fawkes uses Tekton, uFawkesPipe uses
   Woodpecker, ufawkessec is merged into uFawkesPipe, and ufawkesdora is
   archived.**
