@@ -1,7 +1,7 @@
 # Plan: uFawkes Suite Release
 
 **Traces to:** [`spec.md`](spec.md) → [`intent.md`](intent.md) |
-**Status:** Draft | **Revision:** 7 (status as of 2026-11-27)
+**Status:** Draft | **Revision:** 8 (status as of 2026-11-27; AC-DOJO-05 added 2026-12-24)
 
 The plan is gate-driven, not date-driven. Each release starts its tag when
 the previous release's gate passes, but work for later releases can run
@@ -200,7 +200,8 @@ owner's call.
 - **fawkes's milestones stay.** Only Alpha-epic children and fawkes's
   security issues join Project #7.
 - **Post-release:** the `release` agent files a `measure:` issue and adds it
-  to the Project. It tracks adoption plus the playbook's leading indicators
+  to the Project. It tracks learners first (tried, finished unaided, started
+  another lesson within two weeks; AC-DOJO-05), then adoption, plus the playbook's leading indicators
   where the repo emits them: intent-to-merge time, first-pass CI success rate,
   and eval pass rate.
 

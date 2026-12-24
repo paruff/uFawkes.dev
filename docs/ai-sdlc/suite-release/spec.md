@@ -402,6 +402,23 @@ Rolling, tracked under the `Dojo labs` release (moved off `Dojo 0.2` on
 - **Verification:** Same-week Dojo release; the announcement contains the
   lab link; `validate.sh` check names match the release spec's AC ids
 
+#### AC-DOJO-05: Someone other than the maintainer finishes the lab
+
+Rolling, like AC-DOJO-04, so it never holds a stack's tag. Until it is met,
+that release's lab reads "run by us, not yet finished by a learner".
+
+- **Why:** a lab passing in CI shows the steps work. It doesn't show a person
+  can follow them. On 2026-12-24 the Dojo had 14 labs and no learner's
+  completion on record.
+- **Expected:** for each release from here on, at least one person who isn't
+  @paruff or an agent works through the lab released with it, unaided, on
+  their own machine. Someone watches and writes down each place they stop,
+  without helping
+- **Verification:** one issue in uFawkesDojo per attempt, linked here, with
+  the lab and its pinned tag, whether they finished, how long it took and
+  where they got stuck. It names no one without their agreement. An attempt
+  that stops counts as evidence too, and each stop becomes an issue
+
 ### Release 3 — uFawkesObs 1.x (first verified stable)
 
 #### AC-OBS-01: Installs cleanly from its README
