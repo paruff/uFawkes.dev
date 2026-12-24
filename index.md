@@ -1,62 +1,73 @@
 ---
 layout: home
 title: ""
+description: "Learn platform engineering by running a real platform. Free, open-source tools and lessons that run on your own laptop with Docker."
 ---
 
 <div class="hero-layout">
   <section class="hero-copy">
-    <h1>Production platform engineering in minutes. Open source. DORA AI-ready.</h1>
+    <h1>Learn platform engineering by running a real platform.</h1>
     <p class="problem-statement">
-      DORA 2025 research: AI amplifies your platform's strengths — and dysfunctions.
-      uFawkes gives you the platform foundation that makes AI delivery actually work.
+      Free, open-source tools and lessons that run on your own laptop. Send a deployment event,
+      then a failed one, and watch the delivery numbers change.
     </p>
-    <a href="{{ '/obs/' | relative_url }}" class="cta-button">Run Obs in 60 seconds →</a>
+    <a href="https://dojo.ufawkes.dev/lesson.html?src=white-belt/module-02-dora-metrics/lab-01/instructions.md" class="cta-button" target="_blank" rel="noopener noreferrer">Start the 25-minute lab →</a>
     <a href="#stack-family" class="cta-button cta-button--secondary">See the stacks ↓</a>
+    <p>You need Git, Docker, make and curl, and about 4 GB of free memory. No sign-up.</p>
   </section>
 
 </div>
 
 <section class="try-now">
-  <h2>Try it now</h2>
-  <p>Pick a stack and run it locally in 60 seconds:</p>
-  <div class="try-now__commands">
-    <code class="try-now__command">docker compose up obs</code>
-    <code class="try-now__command">docker compose up pipe</code>
-  </div>
+  <h2>What you do in the first lab</h2>
+  <p>Start a working metrics stack, <a href="{{ '/obs/' | relative_url }}">uFawkesObs</a>, on your laptop. Open its delivery dashboard, send it events with <code>curl</code>, and see which numbers move and why. A script checks your work at the end.</p>
+  <p>Got stuck? <a href="https://github.com/uFawkes/uFawkesDojo/issues" target="_blank" rel="noopener noreferrer">Tell us where</a>. That's how the lab gets better.</p>
 </section>
 
-<h2 id="stack-family">Stack Family</h2>
+<h2 id="stack-family">The stacks you learn on</h2>
 
 <section class="stack-grid" aria-label="uFawkes stack family">
   <article class="stack-card">
-    <h3><a class="stack-link" href="{{ '/obs/' | relative_url }}">👁️ Obs</a> <img alt="Live" src="https://img.shields.io/badge/status-live-16a34a" /></h3>
-    <p>Operational telemetry and reliability visibility for AI-enabled delivery teams.</p>
-    <p><code>docker compose up obs</code></p>
-    <p><a href="https://github.com/paruff/ufawkesobs" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
+    <h3><a class="stack-link" href="{{ '/obs/' | relative_url }}">👁️ Obs</a></h3>
+    <p>Metrics, logs and traces in Grafana, with the five DORA delivery metrics.</p>
+    <p>In the Dojo: Modules 2 and 13 to 16.</p>
+    <p><a href="https://github.com/uFawkes/uFawkesObs" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
   </article>
   <article class="stack-card">
-    <h3><a class="stack-link" href="{{ '/pipe/' | relative_url }}">🔁 Pipe</a> <img alt="Live" src="https://img.shields.io/badge/status-live-16a34a" /></h3>
-    <p>Composable CI/CD pipelines with fast feedback and resilient release controls.</p>
-    <p><code>docker compose up pipe</code></p>
-    <p><a href="https://github.com/paruff/ufawkespipe" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
+    <h3><a class="stack-link" href="{{ '/devx/' | relative_url }}">🧭 DevX</a></h3>
+    <p>A developer portal and ready-made project templates.</p>
+    <p>In the Dojo: Modules 1, 3 and 4, and with Pipe in 5 to 8.</p>
+    <p><a href="https://github.com/uFawkes/uFawkesDevX" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
   </article>
   <article class="stack-card">
-    <h3><a class="stack-link" href="{{ '/devx/' | relative_url }}">🧭 DevX</a> <img alt="Live" src="https://img.shields.io/badge/status-live-16a34a" /></h3>
-    <p>Developer experience golden paths that make platform adoption simple and fast.</p>
-    <p><code>docker compose up devx</code></p>
-    <p><a href="https://github.com/paruff/ufawkesdevx" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
+    <h3><a class="stack-link" href="{{ '/pipe/' | relative_url }}">🔁 Pipe</a></h3>
+    <p>Build pipelines that test, scan and publish your code.</p>
+    <p>In the Dojo: Modules 5 to 8.</p>
+    <p><a href="https://github.com/uFawkes/uFawkesPipe" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
+  </article>
+  <article class="stack-card">
+    <h3><a class="stack-link" href="{{ '/ai/' | relative_url }}">🤖 AI</a></h3>
+    <p>A starting point for working with coding agents: rules, checks and a contained workspace.</p>
+    <p>In the Dojo: Module 0.</p>
+    <p><a href="https://github.com/uFawkes/uFawkesAI" target="_blank" rel="noopener noreferrer">View on GitHub →</a></p>
   </article>
 </section>
 
 <section class="dojo-callout">
-  <h2>🟢 Try the Fawkes Dojo</h2>
-  <p>Interactive learning sandbox. Run real stacks in your browser — no install required.</p>
-  <a href="https://dojo.ufawkes.dev/" class="cta-button" target="_blank" rel="noopener noreferrer">Launch Dojo →</a>
+  <h2>The Fawkes Dojo</h2>
+  <p>14 labs in 13 modules, from your first platform to handling an incident. They run on your own machine with Docker.</p>
+  <a href="https://dojo.ufawkes.dev/" class="cta-button" target="_blank" rel="noopener noreferrer">See all the lessons →</a>
+</section>
+
+<section class="dojo-callout">
+  <h2>Ready for the whole platform?</h2>
+  <p>The Fawkes platform puts these ideas together on Kubernetes. It's early: an example service goes from a commit to staging in one run, and production use isn't covered yet. You can try it on your laptop.</p>
+  <a href="{{ '/fawkes/' | relative_url }}" class="cta-button cta-button--secondary">See the Fawkes platform →</a>
 </section>
 
 ## DORA AI Capabilities
 
-<p><strong>uFawkes implements the 7 DORA AI Capabilities.</strong> Based on the <a href="https://dora.dev/research/2025/ai-capabilities-model/" target="_blank" rel="noopener noreferrer">DORA AI Capabilities Model</a>, these foundational practices amplify the positive impact of AI on organizational performance.</p>
+<p><strong>Where each stack fits DORA's seven AI capabilities.</strong> The capabilities come from the <a href="https://dora.dev/research/2025/ai-capabilities-model/" target="_blank" rel="noopener noreferrer">DORA AI Capabilities Model</a>. Matching them to stacks is our own view, not DORA's.</p>
 
 <section class="capability-map" aria-label="DORA AI capabilities by stack">
   <article class="capability-map__row">
@@ -124,20 +135,11 @@ title: ""
       <a href="{{ '/obs/' | relative_url }}" class="badge badge--live">Obs</a>
     </div>
   </article>
-  <article class="capability-map__row">
-    <div class="capability-map__capability">
-      <h3>Graduation path: Fawkes platform</h3>
-      <p>The internal delivery platform (orchestration, Tekton CI, GitOps) that the composable stacks build on. Alpha: one service goes from commit to staging in a single run. Try it locally on k3d.</p>
-    </div>
-    <div class="capability-map__stacks">
-      <a href="{{ '/fawkes/' | relative_url }}" class="badge badge--live">Fawkes</a>
-    </div>
-  </article>
 </section>
 
 <section class="email-capture" aria-labelledby="notify-title">
   <h2 id="notify-title">Stay updated</h2>
-  <p>Get notified when new stacks ship and guides are published.</p>
+  <p>Get notified when a new lesson or release is out.</p>
   <iframe
     src="https://tally.so/embed/ODbbpR?alignLeft=1&hideTitle=1&transparentBackground=1"
     title="Stay updated"
@@ -149,8 +151,8 @@ title: ""
 </section>
 
 <section class="research-section">
-  <h2>Backed by Research</h2>
-  <p>uFawkes is built on objective research from industry leaders:</p>
+  <h2>The research we work from</h2>
+  <p>These shape what we teach and measure:</p>
   <ul>
     <li><a href="https://dora.dev/research/2025" target="_blank" rel="noopener noreferrer">DORA 2025 State of AI-Assisted Software Development</a> — AI as amplifier, 7 AI Capabilities</li>
     <li><a href="https://dora.dev/research/2025/ai-capabilities-model/" target="_blank" rel="noopener noreferrer">DORA AI Capabilities Model</a> — 7 foundational practices that amplify AI benefits</li>
@@ -161,4 +163,4 @@ title: ""
   </ul>
 </section>
 
-<p class="maintainer-bio">Built by <a href="https://github.com/paruff">@paruff</a> · <a href="https://www.linkedin.com/in/paruff/">LinkedIn</a> — 20+ years in platform engineering, CI/CD, and developer experience. Building uFawkes to give every team the platform foundation that makes AI delivery actually work.</p>
+<p class="maintainer-bio">Built by <a href="https://github.com/paruff">@paruff</a> · <a href="https://www.linkedin.com/in/paruff/">LinkedIn</a> — 20+ years in platform engineering, CI/CD, and developer experience. Building uFawkes so people can learn platform work by running it.</p>
