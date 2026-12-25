@@ -62,7 +62,7 @@ truncate        slugify
 ### Naming
 
 - BEM strictly: `.block`, `.block__element`, `.block--modifier`
-- No camelCase, no underscores in class names, no utility classes
+- No camelCase, no single underscores (`.stack_card`), no utility classes. The double underscore in `.block__element` is required BEM
 
 ### Breakpoints (canonical — do not invent others)
 
